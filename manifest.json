@@ -1,0 +1,26 @@
+{
+  "id": "/varis/",
+  "name": "VARIS | Del campo al registro",
+  "short_name": "VARIS",
+  "description": "Caracterización y registro de híbridos y variedades",
+  "start_url": "/varis/index.html",
+  "scope": "/varis/",
+  "display": "standalone",
+  "background_color": "#edf5f1",
+  "theme_color": "#07383c",
+  "lang": "es-AR",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
