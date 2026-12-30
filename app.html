@@ -32,7 +32,7 @@ async function syncQueue(){
     const res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...item.payload,sessionToken:varisSession.token})});
     const j=await res.json();
     if(!res.ok||j.success!==true)throw Error(j.message||'HTTP '+res.status);
-    // A delete response with deleted:false is safe only when the matching record is already absent.
+    if(deletion && j.deleted !== true)throw Error('Eliminación no confirmada en SharePoint (deleted: false). Revisá RegistroKey y EUId; se conserva pendiente.');
     if(pending.get(item.key)?.time!==item.time)continue;
     await transact('queue','readwrite',st=>st.delete(item.key));pending.delete(item.key);done++;
     if(item.payload.localidad===loc){
